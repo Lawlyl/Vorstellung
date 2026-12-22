@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 113">
+<style>@media(prefers-reduced-motion:no-preference){.a{animation:join 1.3s ease-out}.b{animation:join 1.3s ease-out;--x:23px}@keyframes join{from{transform:translateX(var(--x,-23px));opacity:0}}}</style>
+<defs>
+  <linearGradient id="gold" x2=".9" y2=".45"><stop stop-color="#946123"/><stop offset=".28" stop-color="#eaca89"/><stop offset=".6" stop-color="#ac762f"/><stop offset=".86" stop-color="#f0d499"/><stop offset="1" stop-color="#ae7a34"/></linearGradient>
+  <g id="band" fill="none"><circle r="35" stroke="url(#gold)" stroke-width="6"/><circle r="35" stroke="#fff3cb" stroke-width="1.4"/></g>
+  <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#bd9148"/>
+</defs>
+<g class="a"><use href="#band" x="66" y="63"/></g>
+<g class="b"><use href="#band" x="114" y="63"/></g>
+<g class="a" fill="none"><path d="M75 29.18A35 35 0 0 1 99 51.34" stroke="url(#gold)" stroke-width="6"/><path d="M75 29.18A35 35 0 0 1 99 51.34" stroke="#fff3cb" stroke-width="1.4"/></g>
+<use href="#star" x="90" y="13"/><use href="#star" transform="translate(17 43) scale(.58)"/><use href="#star" transform="translate(161 75) scale(.7)"/>
+</svg>

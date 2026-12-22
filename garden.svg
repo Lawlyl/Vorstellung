@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 560">
+<defs>
+  <linearGradient id="sage" x2=".8" y2=".7">
+    <stop stop-color="#405b44"/><stop offset=".52" stop-color="#859675"/><stop offset="1" stop-color="#bec5a0"/>
+  </linearGradient>
+  <linearGradient id="petal" x2="0" y2="1">
+    <stop stop-color="#fffef8"/><stop offset="1" stop-color="#e4d5b6"/>
+  </linearGradient>
+  <g id="leaf">
+    <path fill="url(#sage)" d="M0 0Q-28-32 5-85C8-58 30-27 0 0"/>
+    <path fill="#435942" opacity=".19" d="M0 0Q-28-32 5-85Q-5-38 0 0"/>
+    <path fill="none" stroke="#fff8dc" stroke-width=".8" d="M0 6Q-5-43 5-81"/>
+  </g>
+  <g id="twig">
+    <path fill="none" stroke="#78815c" stroke-width="1.7" d="M0 0Q-7-90 29-194"/>
+    <use href="#leaf" transform="translate(0 -16) rotate(-57) scale(1.15)"/>
+    <use href="#leaf" transform="translate(1 -38) rotate(62) scale(1.05)" opacity=".84"/>
+    <use href="#leaf" transform="translate(4 -69) rotate(-39)"/>
+    <use href="#leaf" transform="translate(9 -96) rotate(68) scale(.86)"/>
+    <use href="#leaf" transform="translate(14 -132) rotate(-27) scale(.8)" opacity=".76"/>
+    <use href="#leaf" transform="translate(21 -156) rotate(62) scale(.72)"/>
+    <use href="#leaf" transform="translate(27 -187) rotate(17) scale(.86)"/>
+  </g>
+  <g id="spray" stroke="#bc9450" stroke-width="1.35" fill="#c59d56">
+    <path fill="none" d="M0 0Q10-90 61-156M12-54Q35-88 67-93M28-94Q18-119 27-141M43-128L83-147M5-26Q-6-68-29-83"/>
+    <circle cx="61" cy="-156" r="4"/><circle cx="67" cy="-93" r="5"/><circle cx="27" cy="-141" r="4"/><circle cx="83" cy="-147" r="3"/><circle cx="-29" cy="-83" r="4"/>
+  </g>
+  <path id="p" fill="url(#petal)" stroke="#d5bb84" stroke-width=".8" d="M0 4C-7-3-33-32-13-41Q-5-47 0-42Q18-49 20-32Q21-18 0 4"/>
+  <g id="flower">
+    <use href="#p" transform="rotate(0)"/>
+    <use href="#p" transform="rotate(60)"/>
+    <use href="#p" transform="rotate(120)"/>
+    <use href="#p" transform="rotate(180)"/>
+    <use href="#p" transform="rotate(240)"/>
+    <use href="#p" transform="rotate(300)"/>
+    <circle r="8" fill="#af7d38"/>
+    <circle transform="rotate(0)" cy="5" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(137)" cy="7" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(274)" cy="9" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(411)" cy="11" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(548)" cy="5" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(685)" cy="7" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(822)" cy="9" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(959)" cy="11" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(1096)" cy="5" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(1233)" cy="7" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(1370)" cy="9" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(1507)" cy="11" r="2.3" fill="#dcb76b"/>
+    <circle transform="rotate(1644)" cy="5" r="2.3" fill="#dcb76b"/>
+  </g>
+</defs>
+<path fill="none" stroke="#958052" stroke-width="3" d="M-10 0Q116 36 201 41M-10 2Q45 118 46 269"/>
+<use href="#twig" transform="translate(176 37) rotate(78) scale(1.13)" opacity=".73"/>
+<use href="#twig" transform="translate(37 229) scale(-1 1) rotate(161) scale(1.18)" opacity=".78"/>
+<use href="#spray" transform="translate(29 272) rotate(135)"/>
+<use href="#twig" transform="translate(-30 45) rotate(130) scale(1.12)" opacity=".75"/>
+<use href="#twig" transform="translate(11 -20) rotate(106) scale(1.12)"/>
+<use href="#spray" transform="translate(179 55) rotate(98)"/>
+<use href="#spray" transform="translate(98 98) rotate(125) scale(1.16)"/>
+<use href="#twig" transform="translate(36 33) rotate(155) scale(.96)"/>
+<use href="#flower" transform="translate(55 95) rotate(22) scale(1.36)"/>
+<use href="#flower" transform="translate(129 53) rotate(9) scale(.88)"/>
+<use href="#flower" transform="translate(27 175) rotate(45) scale(.65)"/>
+</svg>

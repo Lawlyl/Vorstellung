@@ -1,0 +1,248 @@
+/* A Georgia usa algarismos com descendentes em algumas plataformas. */
+@font-face {
+  font-family: "Numerais";
+  src: local("Cambria"), local("Times New Roman"), local("Noto Serif"), local("Roboto");
+  unicode-range: U+0030-0039;
+}
+* { box-sizing: border-box }
+:root {
+  --ink: #354638;
+  --gold: #b58b48;
+  --paper: #faf6ed;
+  --edge: clamp(12px, 2.3vw, 34px);
+  --serif: "Numerais", Georgia, 'Times New Roman', serif;
+  font: 100% var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(ellipse, #fffdf7 5%, transparent 75%), #f5efe3;
+  isolation: isolate;
+}
+[hidden] { display: none !important }
+.garden, .garden::before, .garden::after, .garden i {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+.garden { inset: 0; z-index: -1; overflow: hidden }
+.garden::before {
+  inset: var(--edge);
+  border: 1px solid #bd985ba6;
+  outline: 1px solid #bd985b59;
+  outline-offset: 5px;
+}
+.garden::after {
+  inset: 0;
+  opacity: .065;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+.garden i {
+  width: min(37vw, 57vh, 550px);
+  aspect-ratio: 500/560;
+  background: url(garden.svg) no-repeat center/contain;
+}
+.garden i:first-child { top: -2%; left: -1% }
+.garden i:last-of-type { bottom: -2%; right: -1%; transform: rotate(180deg) }
+header, footer { display: flex; align-items: center; justify-content: center; gap: 14px }
+header { padding: calc(var(--edge) + 14px) calc(var(--edge) + 18px) 0; justify-content: flex-end }
+button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: 1rem Arial, sans-serif;
+  cursor: pointer;
+  padding: 0;
+  transition: background .25s, transform .25s;
+}
+:focus-visible { outline: 3px solid #876026; outline-offset: 4px }
+#music, #back { border: 1px solid #85947b80; background: var(--paper); border-radius: 30px; height: 44px }
+#music { width: 44px; display: grid; place-items: center }
+#music[aria-pressed=true], .primary:hover { background: #334837; color: white }
+#music[aria-pressed=true] .mute { display: none }
+dialog {
+  width: min(90vw, 410px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #c9b289;
+  border-radius: 18px;
+  padding: 1.5rem clamp(1rem, 5vw, 2rem) 1rem;
+  box-shadow: 0 18px 70px #1e301e40;
+  text-align: center;
+}
+dialog::backdrop { background: #24332675; backdrop-filter: blur(4px) }
+dialog h2 { font-size: 2.1rem }
+dialog p { font-size: 1rem; margin-top: .9rem }
+dialog .divider, .divider.hymn { font-size: 1.6rem; margin: 0 auto 1rem }
+dialog .primary { margin-top: 1.25rem; padding: .95rem 1.25rem }
+#without-music { display: block; margin: .5rem auto 0; min-height: 44px; font-size: .94rem }
+#without-music:hover { text-decoration: underline }
+#back { padding: 0 17px; font-size: .9rem }
+svg { stroke: currentColor; fill: none; width: 22px; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round }
+main { margin: auto 0; padding: 30px 6vw }
+section { animation: arrive .7s ease both }
+.rings { width: clamp(126px, 19vh, 184px); display: block; margin: 0 auto 1.4rem }
+h1, h2 { margin: 0; font-weight: 400; line-height: 1.05; letter-spacing: -.048em; text-wrap: balance }
+h1 { font-size: clamp(3rem, 7.8vw, 7.8rem) }
+h2 { font-size: clamp(2.35rem, 5vw, 5.3rem) }
+h1 em, h2 em { color: #627657 }
+.dedication { margin-top: 1.35rem; font-size: clamp(1.45rem, 2.4vw, 2.2rem); font-style: italic }
+.divider { color: var(--gold); display: flex; align-items: center; justify-content: center; gap: 14px; margin: 1.45rem auto; font-size: .95rem }
+.divider::before, .divider::after { content: ""; height: 1px; width: 64px; background: #c6a66d }
+p { font: 1.1rem/1.65 Arial, sans-serif; margin: 1.25rem auto 0; max-width: 50ch; text-wrap: pretty }
+section:first-child p { max-width: 44ch; text-wrap: balance }
+.primary {
+  display: inline-block;
+  background: #52694e;
+  padding: 1.08rem 2rem;
+  border-radius: 40px;
+  color: white;
+  margin-top: 2.1rem;
+  box-shadow: 0 6px 18px #34472e20;
+  line-height: 1.3;
+}
+footer { padding-bottom: calc(var(--edge) + 25px); min-height: 80px; gap: 12px }
+footer i { width: 8px; height: 8px; border: 1px solid #978150; border-radius: 50% }
+footer i.active { background: #b08a4d; transform: scale(1.45) }
+footer span { margin-left: 6px; font: .875rem Arial, sans-serif }
+.paths { width: min(270px, 60vw); color: var(--gold); margin-bottom: 1rem }
+.paths path { stroke-dasharray: 1; animation: draw 1.5s ease both }
+.paths path:last-child { animation-delay: 1s }
+.icons { display: flex; justify-content: center; gap: 1.6rem; color: #a67d3d; margin-bottom: 2rem }
+.icons svg { width: 38px; animation: arrive .65s both }
+.icons svg:nth-child(2) { animation-delay: .2s }
+.icons svg:nth-child(3) { animation-delay: .4s }
+.icons svg:nth-child(4) { animation-delay: .6s }
+.aside { font: italic 1.35rem/1.45 var(--serif); max-width: 44ch }
+.hint { font-size: .95rem; margin-top: .5rem }
+#wishes { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; max-width: 900px; margin: 2rem auto 0 }
+#wishes button {
+  background: #fffaf1;
+  border: 1px solid #c9b289;
+  border-radius: 9px;
+  font: 1.25rem var(--serif);
+  min-height: 135px;
+  padding: .75rem;
+  overflow-wrap: anywhere;
+}
+#wishes button::before { content: '✧'; display: block; color: var(--gold); margin-bottom: .5rem }
+#wishes button:hover { transform: translateY(-3px) }
+#wishes button[aria-expanded=true] { background: #e9ecdf }
+#wishes button[aria-expanded=true]::before { display: none }
+#wishes span { display: block; margin-top: .5rem; font: 1rem/1.35 Arial, sans-serif; animation: arrive .45s }
+.envelope {
+  display: grid;
+  place-items: center;
+  margin: 3rem auto 0;
+  width: min(68vw, 310px);
+  aspect-ratio: 1.6;
+  box-shadow: 0 12px 32px #654c2a2b;
+  position: relative;
+  perspective: 650px;
+}
+.envelope::before, .envelope::after, .flap, .paper {
+  position: absolute;
+  inset: 0;
+}
+.envelope::before {
+  content: "";
+  background: linear-gradient(#bd9e70,#e7d3b0);
+}
+.envelope::after {
+  content: "";
+  z-index: 2;
+  background: linear-gradient(32deg,#f3e6cc 49.8%,transparent 50%),linear-gradient(-32deg,#e9d8b8 49.8%,transparent 50%);
+}
+.flap {
+  z-index: 3;
+  background: linear-gradient(#fff4df,#ebd7b1 60%);
+  clip-path: polygon(0 0,100% 0,50% 62%);
+  transform-origin: top;
+}
+.paper {
+  z-index: 1;
+  inset: 6% 4%;
+  display: grid;
+  place-items: center;
+  background: #fffdf6;
+  box-shadow: 0 3px 14px #67431726;
+  font: italic 1.25rem var(--serif);
+}
+.envelope b {
+  z-index: 4;
+  background: radial-gradient(circle at 35% 25%,#bc935c,#865627);
+  color: #fff1cf;
+  border: 4px double #d7b97b;
+  padding: 10px;
+  border-radius: 50%;
+  width: 46px;
+  box-shadow: 0 3px 6px #56320c44;
+}
+.opening b, .opening .primary { transition: opacity .22s, transform .22s; opacity: 0; transform: translateY(6px) }
+.opening .flap { animation: lift-flap .65s .16s ease-in-out both }
+.opening .envelope { animation: lower-envelope 1.45s ease-in-out both }
+.opening .paper { animation: extract .8s .65s cubic-bezier(.45,0,.2,1) both }
+.opening .paper span { transition: opacity .25s 1.2s; opacity: 0 }
+@keyframes lift-flap {
+  0%, 49% { z-index: 3 }
+  50% { transform: rotateX(90deg); z-index: 0 }
+  100% { transform: rotateX(180deg); z-index: 0 }
+}
+@keyframes lower-envelope {
+  0% { transform: translateY(0) }
+  55% { transform: translateY(38%) }
+  100% { transform: translateY(72%); box-shadow: none }
+}
+@keyframes extract {
+  from { transform: translateY(0) }
+  to { transform: translateY(-118%) }
+}
+.opening .envelope::before, .opening .envelope::after, .opening .flap { transition: opacity .3s 1.15s; opacity: 0 }
+article { margin: 2rem auto 0; text-align: left; padding: clamp(20px,4vw,50px); background: #fffdf6; box-shadow: 0 8px 40px #79552b15; max-width: 660px; font-size: 1.4rem }
+article p { font: 1.18rem/1.55 var(--serif); max-width: none }
+article em, [data-wedding]:not(:empty) { display: block; margin-top: 1rem }
+.confetti { position: absolute; top: -15px; background: #c39a56; width: 6px; height: 11px; animation: fall 3s linear both }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px) } }
+@keyframes draw { from { stroke-dashoffset: 1 } }
+@keyframes fall { to { transform: translate(35px,105vh) rotate(560deg); opacity: 0 } }
+@media(max-width: 950px) {
+  #wishes { grid-template-columns: repeat(2,1fr); max-width: 540px }
+  .garden i { width: 32vw }
+}
+@media(max-width: 620px) {
+  .garden i { width: 43vw }
+  .garden i:first-child { top: -8px }
+  .garden i:last-of-type { bottom: -8px }
+  main { padding: 48px 8vw }
+  h1 { font-size: 14vw }
+  h1 em { display: block }
+  p { font-size: 1rem }
+  .primary { padding: 1rem 1.35rem }
+  footer { gap: 9px; padding-bottom: 45px }
+  #wishes { gap: 7px }
+  #wishes button { padding: 5px; font-size: clamp(1rem,4.25vw,1.2rem); min-height: 115px }
+  .rings { width: 120px }
+}
+@media(max-width: 520px) {
+  #wishes { grid-template-columns: 1fr }
+  #wishes button { min-height: 64px; padding: 1rem; font-size: 1.2rem }
+  #wishes button::before { display: inline; margin-right: .5rem }
+}
+@media(max-width: 620px) and (max-height: 720px) {
+  main { padding-block: 20px }
+  .rings { width: 92px; margin-bottom: .6rem }
+  .divider, .dedication, p, .primary { margin-top: 1rem }
+  .divider { margin-bottom: 1rem }
+  footer { min-height: 58px; padding-bottom: 25px }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}

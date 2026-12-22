@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Um novo capítulo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="garden" aria-hidden="true"><i></i><i></i></div>
+  <header>
+    <button id="back" hidden>‹ &nbsp; Voltar</button>
+    <button id="music" aria-label="Música" aria-pressed="false" title="Ligar música">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 17V6l11-3v11M9 9l11-3"/>
+        <ellipse cx="6" cy="17" rx="3" ry="2.3"/><ellipse cx="17" cy="14" rx="3" ry="2.3"/>
+        <path class="mute" d="M2 2l20 20"/>
+      </svg>
+    </button>
+  </header>
+  <dialog id="music-prompt" aria-labelledby="prompt-title" aria-describedby="prompt-description">
+    <div class="divider" aria-hidden="true">♫</div>
+    <h2 id="prompt-title">Vamos ouvir <em>juntos?</em></h2>
+    <p id="prompt-description">Recomendo ligar o som para acompanhar a homenagem com o Hino 133, ao violino e ao piano.</p>
+    <button class="primary" id="with-music" autofocus>Começar com música</button>
+    <button id="without-music">Continuar sem música</button>
+  </dialog>
+  <main>
+    <section>
+      <img class="rings" src="rings.svg" alt="">
+      <h1>Um novo <em>capítulo</em></h1>
+      <div class="dedication">Para <span data-couple></span></div>
+      <div class="divider" aria-hidden="true">♥</div>
+      <p>Existem dias especiais. E existem dias que marcam o início de uma história inteiramente nova.</p>
+      <button class="primary" id="start" aria-haspopup="dialog">Começar a experiência</button>
+    </section>
+    <section hidden>
+      <svg class="paths" viewBox="0 0 300 100" aria-hidden="true">
+        <path pathLength="1" d="M3 10C105 10 99 64 150 64S195 10 297 10"/>
+        <path pathLength="1" d="M150 64Q138 64 150 48Q162 64 150 64V99"/>
+      </svg>
+      <h2>Dois caminhos.<br><em>Uma nova jornada.</em></h2>
+      <p>Entre tantos caminhos possíveis, vocês escolheram seguir um ao lado do outro.</p>
+      <p>Que essa escolha se renove todos os dias, nas grandes decisões, nos pequenos gestos e em tudo aquilo que ainda está por vir.</p>
+      <button class="primary" data-next>Continuar a jornada</button>
+    </section>
+    <section hidden>
+      <div class="icons" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M4 14h24v7a12 12 0 0 1-24 0ZM28 15c12-3 11 10-1 10M3 35h28M13 10c3-4-4-4 0-8M20 10c3-4-4-4 0-8"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M6 24C-5 0 32-3 31 15Q30 29 13 27L4 32ZM17 31q6 5 13 2l7 4-2-8q5-7-1-11M10 15h1m5 0h1m5 0h1"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M2 19 20 3l18 16M7 15v21h9V24h8v12h9V15"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M2 17 8 14l13 1L32 4q7-3 4 4L25 19l1 13-3 6-5-14-8 7-6-1 5-5Z"/></svg>
+      </div>
+      <h2>Depois desse sábado,<br><em>tantos outros.</em></h2>
+      <p>O dia 26 de dezembro tem um lugar especial na história de vocês. Daqui a muitos anos, talvez vocês se lembrem também de alguns sábados que nem saberiam localizar no calendário.</p>
+      <p>Aquele em que o café esfriou porque a conversa estava boa. Ou aquele em que os planos deram errado e, no caminho de volta, vocês já estavam rindo do que aconteceu.</p>
+      <p>Talvez o mais bonito seja um sábado em que, depois de uma semana difícil, um de vocês ouça do outro um simples “pode descansar, hoje eu cuido disso”.</p>
+      <p class="aside">Que vocês tenham muitos dias assim, daqueles em que a gente esquece a data e guarda o gesto.</p>
+      <button class="primary" data-next>Para os dias que virão</button>
+    </section>
+    <section hidden>
+      <h2>Que nunca <em>falte…</em></h2>
+      <p><span data-couple></span>, guardei aqui alguns desejos para os sábados e para todos os outros dias de vocês.</p>
+      <p class="hint">Toquem em cada cartão para ler.</p>
+      <div id="wishes"></div>
+      <button class="primary" data-next>Por que o Hino 133?</button>
+    </section>
+    <section hidden>
+      <div class="divider hymn" aria-hidden="true">♫</div>
+      <h2>Hino 133<br><em>Quão bom e quão suave é…</em></h2>
+      <p><span data-couple></span>, escolhi o Hino 133 por causa de uma imagem que acho muito bonita. Ele compara a bênção de viver em união ao orvalho que vem do céu.</p>
+      <p>O orvalho chega de mansinho. Quando a gente acorda, ele já cobriu as folhas. E eu penso que muito do amor que sustenta um casamento também acontece assim, em gestos que só vocês dois vão conhecer.</p>
+      <p>É lembrar de perguntar como foi aquela conversa que preocupava o outro. É orar quando faltam as palavras.</p>
+      <p class="aside">Que Deus renove em vocês, a cada manhã, a alegria de caminhar lado a lado.</p>
+      <button class="primary" data-next>Uma carta para vocês</button>
+    </section>
+    <section hidden>
+      <h2>Uma pequena mensagem<br><em>para vocês.</em></h2>
+      <button id="open" aria-controls="letter">
+        <span class="envelope" aria-hidden="true">
+          <span class="paper"><span data-couple></span></span>
+          <span class="flap"></span>
+          <b>♥</b>
+        </span>
+        <span class="primary">Abrir a carta</span>
+      </button>
+      <article hidden id="letter" tabindex="-1">
+        <strong data-couple></strong>,
+        <p>Daqui a alguns anos, muitas das coisas que hoje parecem importantes talvez já tenham sido esquecidas. Algumas fotografias estarão guardadas, os detalhes da cerimônia serão lembranças e novos acontecimentos ocuparão seus pensamentos.</p>
+        <p>Mas espero que, entre tantas recordações, vocês ainda consigam se lembrar de como foi bonito começar.</p>
+        <p>Fiz esta homenagem para que vocês tenham mais uma pequena lembrança desse início.</p>
+        <p>Eu escrevi cada linha de código desta homenagem.</p>
+        <p>Mas os próximos capítulos dessa história cabem a vocês dois escrever, com Deus guiando cada página.</p>
+        <p>E, sinceramente, espero que sejam capítulos que vocês tenham prazer em reler pelo resto da vida.</p>
+        <p>E quem sabe, daqui a dez, vinte ou cinquenta anos, vocês possam olhar para trás e perceber que Deus preparou uma história ainda mais bonita do que aquela que imaginaram.</p>
+        <em id="signature"></em>
+      </article>
+      <button hidden class="primary" data-next>Continuar</button>
+    </section>
+    <section hidden>
+      <img class="rings" src="rings.svg" alt="">
+      <h2>Que venham os<br><em>próximos capítulos.</em></h2>
+      <p>Que a cada aniversário de casamento vocês tenham mais uma boa história para contar.</p>
+      <div class="divider" aria-hidden="true">♥</div>
+      <div class="dedication" data-couple></div>
+      <time data-wedding></time>
+      <p>Felicidades aos noivos!</p>
+      <button class="primary" data-next>Uma última curiosidade</button>
+    </section>
+    <section hidden>
+      <h2>Vocês <em>sabiam?</em></h2>
+      <p>O dia 26 de dezembro também faz parte da história de outro casal.</p>
+      <p>Marie e Pierre Curie dividiam a vida e o trabalho. Em <time datetime="1898-12-26">26 de dezembro de 1898</time>, junto com Gustave Bémont, anunciaram a descoberta de um elemento químico chamado <strong>rádio</strong>. Poucos anos depois, os médicos começaram a usá-lo no tratamento do câncer.</p>
+      <div class="divider" aria-hidden="true">♥</div>
+      <p>Exatamente 128 anos depois, é a vez de vocês dizerem “sim”. E, pensando em como o trabalho daquele casal fez bem a tanta gente, tenho mais um desejo para vocês.</p>
+      <p class="aside">Que o amor que vocês cultivarem em casa chegue também a quem cruzar a porta, seja numa conversa sem pressa, num abraço ou em mais um lugar à mesa.</p>
+      <div class="dedication" data-couple></div>
+      <time data-wedding></time>
+      <button class="primary" id="restart">Reviver a experiência</button>
+    </section>
+  </main>
+  <footer aria-live="polite"></footer>
+</body>
+</html> 
